@@ -1,6 +1,7 @@
-name: Docker Build
+name: Build Docker Image
 
 on:
+  pull_request:
   push:
     branches:
       - dev
@@ -13,4 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Build Docker image
-        run: docker build -t your-docker-image-name .
+        run: docker build . --tag my-app:${{ github.sha }}
